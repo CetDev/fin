@@ -1,6 +1,6 @@
 /* Service worker: precarga la app y la sirve desde caché (offline total).
    Solo maneja peticiones del mismo origen; nunca contacta a terceros. */
-const CACHE = 'misfinanzas-v1.3.0';
+const CACHE = 'misfinanzas-v1.4.2';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SGdjxH2oSmNSu7dM3km09M6vWj0scxis0nXARE3cZ9w='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fs+k2rRpJicUaLhEfPOVCunJygAj41Th4M3PP64yYM4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -85,7 +85,7 @@ main>.note,main>p.note{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,
 <nav class="tabs" id="tabs" aria-label="Secciones">
 <a href="#resumen" data-tab="resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/></svg>Resumen</a>
 <a href="#gastos" data-tab="gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Gastos</a>
-<a href="#tarjetas" data-tab="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Tarjetas</a>
+<a href="#tarjetas" data-tab="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Créditos</a>
 <a href="#presupuesto" data-tab="presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Presupuesto</a>
 <a href="#ahorros" data-tab="ahorros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ahorros</a>
 </nav>
@@ -130,7 +130,7 @@ main>.note,main>p.note{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,
 .alert b{display:block;font-size:15px}.alert span{font-size:14px;color:var(--mute)}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
 .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.tag.msi{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.tag.msi{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}.tag.atr{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
 .note{font-size:13px;color:var(--mute);margin:6px 2px 14px}
 .stack100{display:flex;height:30px;border-radius:12px;overflow:hidden;margin:4px 0 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .stack100>i{display:block;height:100%}
@@ -153,6 +153,12 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .fld{display:block;background:var(--soft);border:1px solid var(--edge);border-radius:18px;padding:8px 14px;margin:0 0 10px}
 .fld>span{display:block;font-size:13px;color:var(--mute)}
 .fld input,.fld select{width:100%;border:0;background:none;font-size:17px;min-height:34px;padding:0;outline:none;appearance:none;-webkit-appearance:none}
+.fld textarea{width:100%;border:0;background:none;font-size:16px;min-height:44px;padding:2px 0;outline:none;resize:vertical;font-family:inherit;color:inherit}
+.item{background:var(--soft);border:1px solid var(--edge);border-radius:18px;padding:8px 12px;margin:0 0 8px}
+.item .ln{display:flex;gap:8px;align-items:center}
+.item input{border:0;background:none;font-size:16px;min-height:36px;outline:none;width:100%;color:inherit}
+.item .x{flex:none;width:36px;height:36px;border-radius:18px;border:0;background:rgba(224,36,43,.12);color:var(--bad);font-size:18px;cursor:pointer}
+.coment{font-size:13px;color:var(--mute);font-style:italic;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere}
 .fld input[type=range]{appearance:auto;-webkit-appearance:auto;accent-color:var(--acc)}
 .fld.big input{font-size:32px;font-weight:800;letter-spacing:-.025em}
 .chk{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;margin:0 0 10px;min-height:48px}
@@ -264,25 +270,80 @@ const Engine = (() => {
     return hoy;
   }
 
+  /**
+   * Primera mensualidad a partir de la fecha de compra y el calendario de la
+   * tarjeta: la compra entra en el siguiente corte (el mismo día cuenta) y se
+   * paga en la primera fecha límite posterior a ese corte.
+   */
+  function primerPagoDesdeCompra(fechaCompraStr, diaCorte, diaPago) {
+    const fc = parseD(fechaCompraStr);
+    const corte = proximaFecha(diaCorte || 1, fc);
+    return proximaFecha(diaPago || 1, new Date(corte.getFullYear(), corte.getMonth(), corte.getDate() + 1));
+  }
+
+  /** Monto total de una compra: la suma del desglose si existe; si no, el monto capturado. */
+  const totalCompra = c => (c.items && c.items.length) ? c.items.reduce((a, i) => a + (+i.monto || 0), 0) : (c.monto || 0);
+
   // Derivados de una compra diferida
   function compra(c, hoy = new Date()) {
-    const pago = mensualidad(c.monto, c.tasa || 0, c.meses);
+    const total = totalCompra(c);
+    const pago = mensualidad(total, c.tasa || 0, c.meses);
+    const iPrim = idxMes(parseD(c.primera)), iHoy = idxMes(hoy);
+    // ---- MSI con pagos registrados a mano (pueden ser mayores o en otras fechas)
+    if (!(c.tasa > 0) && c.manual) {
+      const pagos = (c.pagos || []).map(p => ({ ...p, d: parseD(p.fecha) })).sort((x, y) => x.d - y.d);
+      const pagado = Math.min(total, pagos.reduce((a, p) => a + (+p.monto || 0), 0));
+      // Lo que el plan exige acumulado hasta el mes k (k = índice absoluto de mes)
+      const exigidoHasta = k => Math.min(total, Math.max(0, k - iPrim + 1) * pago);
+      const pagadoEn = k => pagos.filter(p => idxMes(p.d) === k).reduce((a, p) => a + (+p.monto || 0), 0);
+      const exigibleMes = Math.max(0, exigidoHasta(iHoy) - pagado);
+      const pagoEn = mes => {
+        const k = idxMes(mes);
+        if (k < iHoy) return pagadoEn(k);
+        if (k === iHoy) return pagadoEn(k) + exigibleMes;
+        return Math.max(0, exigidoHasta(k) - Math.max(pagado, exigidoHasta(k - 1)));
+      };
+      let ultima = null;
+      for (let k = iHoy; k < iHoy + 600 && total - pagado > 0.005; k++) {
+        const m = new Date(Math.floor(k / 12), k % 12, 1);
+        if (pagoEn(m) > 0.005) ultima = m;
+        if (exigidoHasta(k) >= total) break;
+      }
+      const saldo = Math.max(0, total - pagado);
+      const vencidoPrevio = exigidoHasta(iHoy - 1);
+      return {
+        total, pago, manual: true, pagos, pagado, saldo,
+        pagadas: pago > 0 ? Math.min(c.meses, Math.floor(pagado / pago + 1e-6)) : 0,
+        restantes: pago > 0 ? Math.ceil(saldo / pago - 1e-6) : 0,
+        capital: saldo, porPagar: saldo, intereses: 0, exigibleMes, pagoEn,
+        ultima: ultima || (pagos.length ? pagos[pagos.length - 1].d : addMeses(parseD(c.primera), c.meses - 1)),
+        activa: saldo > 0.005,
+        estado: saldo <= 0.005 ? 'liquidada' : pagado + 0.005 < vencidoPrevio ? 'atrasada' : pagado > exigidoHasta(iHoy) + 0.005 ? 'adelantada' : 'al corriente',
+        atraso: Math.max(0, vencidoPrevio - pagado),
+      };
+    }
+    // ---- Calendario automático (MSI sin registro manual, o plan con intereses)
     const pagadas = vencidas(c.primera, c.meses, hoy);
+    const pagoEn = mes => pagoEnMes(c.primera, c.meses, pago, mes);
     return {
-      pago, pagadas,
+      total, pago, pagadas, manual: false, pagos: [], pagoEn,
+      pagado: pago * pagadas,
       restantes: c.meses - pagadas,
-      capital: saldoInsoluto(c.monto, c.tasa || 0, c.meses, pagadas),
+      capital: saldoInsoluto(total, c.tasa || 0, c.meses, pagadas),
+      saldo: pago * (c.meses - pagadas),
       porPagar: pago * (c.meses - pagadas),
-      intereses: pago * c.meses - c.monto,
+      intereses: pago * c.meses - total,
+      exigibleMes: pagoEn(hoy),
       ultima: addMeses(parseD(c.primera), c.meses - 1),
       activa: pagadas < c.meses,
+      estado: pagadas < c.meses ? 'al corriente' : 'liquidada', atraso: 0,
     };
   }
-  // Derivados de una tarjeta / crédito
+  // Derivados de una tarjeta (el tipo 'credito' heredado se migra a Otros créditos)
   function tarjeta(t, hoy = new Date()) {
     const compras = (t.compras || []).map(c => ({ ...c, d: compra(c, hoy) }));
     const diferido = compras.reduce((a, c) => a + c.d.capital, 0);
-    const compromisoEn = mes => compras.reduce((a, c) => a + pagoEnMes(c.primera, c.meses, c.d.pago, mes), 0)
+    const compromisoEn = mes => compras.reduce((a, c) => a + c.d.pagoEn(mes), 0)
       + (t.tipo === 'credito' ? (t.pagoFijo || 0) : 0);
     const compromisoMes = compromisoEn(hoy);
     const deuda = (t.saldo || 0) + diferido;
@@ -295,6 +356,85 @@ const Engine = (() => {
       mesesLiquidar: t.tipo === 'credito' ? mesesParaLiquidar(t.saldo || 0, t.tasa || 0, t.pagoFijo || 0) : null,
       corte: t.tipo === 'tarjeta' ? proximaFecha(t.corte || 1, hoy) : null,
       limitePago: t.tipo === 'tarjeta' ? proximaFecha(t.pago || 1, hoy) : null,
+    };
+  }
+
+  // ---------- Otros créditos (totalmente configurables) ----------
+  const PAGOS_ANIO = { semanal: 52, catorcenal: 26, quincenal: 24, mensual: 12, bimestral: 6, trimestral: 4, semestral: 2, anual: 1 };
+  /** Fecha del pago k (0 = primero). Mensual o mayor: suma meses; menor: suma días. */
+  function fechaPagoK(primeraStr, frec, k) {
+    const p = parseD(primeraStr), n = PAGOS_ANIO[frec] || 12;
+    if (n <= 12) return addMeses(p, k * (12 / n));
+    const dias = { semanal: 7, catorcenal: 14 }[frec];
+    if (dias) return new Date(p.getFullYear(), p.getMonth(), p.getDate() + k * dias);
+    // quincenal: cada mes, la fecha base y 15 días después
+    const base = addMeses(p, Math.floor(k / 2));
+    return k % 2 === 0 ? base : new Date(base.getFullYear(), base.getMonth(), base.getDate() + 15);
+  }
+  /**
+   * Estado de un crédito a partir de sus pagos registrados.
+   * Con tasa: interés diario sobre saldo insoluto (tasa/365 · días, + IVA si
+   * aplica) entre pagos; cada pago cubre primero el interés y el resto abona a
+   * capital. Sin tasa: el saldo baja peso por peso.
+   * Si el usuario capturó un saldo de referencia, el cálculo parte de ahí.
+   */
+  function otroCredito(c, hoy = new Date()) {
+    const iva = c.iva ? 1 + IVA_INTERES : 1;
+    const r = (c.tasa || 0) / 100 / 365 * iva;
+    const conRef = c.saldoRef > 0 && c.fechaRef;
+    let saldo = conRef ? +c.saldoRef : +c.monto || 0;
+    let ultima = parseD(conRef ? c.fechaRef : (c.inicio || c.primera || hoyStr()));
+    const pagos = (c.pagos || []).map(p => ({ ...p, d: parseD(p.fecha) })).sort((x, y) => x.d - y.d);
+    let pagado = 0, interesPagado = 0, capitalPagado = 0;
+    for (const p of pagos) {
+      if (conRef && p.d < ultima) continue;          // anteriores al saldo de referencia
+      const interes = saldo * r * Math.max(0, diasEntre(ultima, p.d));
+      const monto = +p.monto || 0;
+      const aInteres = Math.min(monto, interes);
+      saldo = saldo + interes - monto;
+      pagado += monto; interesPagado += aInteres; capitalPagado += monto - aInteres;
+      ultima = p.d;
+      if (saldo < 0.005) { saldo = Math.max(0, saldo); }
+    }
+    const devengado = saldo > 0 ? saldo * r * Math.max(0, diasEntre(ultima, new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()))) : 0;
+    const n = PAGOS_ANIO[c.frec] || 12;
+    const tasaPeriodo = (c.tasa || 0) / 100 / n * iva;
+    const pagoCalc = c.plazo > 0 ? (tasaPeriodo > 0 ? (+c.monto || 0) * tasaPeriodo / (1 - Math.pow(1 + tasaPeriodo, -c.plazo)) : (+c.monto || 0) / c.plazo) : 0;
+    const pago = c.pago > 0 ? +c.pago : pagoCalc;
+    // Calendario: pagos programados hasta hoy vs pagos registrados
+    const programadas = [];
+    if (c.primera && pago > 0) {
+      const lim = c.plazo > 0 ? c.plazo : 1200;
+      for (let k = 0; k < lim; k++) { const f = fechaPagoK(c.primera, c.frec, k); programadas.push(f); if (f > addMeses(hoy, 600)) break; }
+    }
+    const hoy0 = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    // Un pago que vence hoy aún no está atrasado; el atraso se mide en dinero, no en número de pagos
+    const vencidasProg = programadas.filter(f => f < hoy0 && (!conRef || f > parseD(c.fechaRef))).length;
+    const pagadoDesdeRef = pagos.filter(p => !conRef || p.d >= parseD(c.fechaRef)).reduce((a, p) => a + (+p.monto || 0), 0);
+    const pagosDesdeRef = pagos.filter(p => !conRef || p.d >= parseD(c.fechaRef)).length;
+    const liquidado = saldo <= 0.005;
+    const proximo = liquidado ? null : (programadas.find(f => f >= new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())) || null);
+    // Periodos restantes con el pago actual (tasa por periodo)
+    let restantes = null;
+    if (!liquidado && pago > 0) {
+      if (tasaPeriodo > 0) { const x = 1 - tasaPeriodo * saldo / pago; restantes = x > 0 ? Math.ceil(-Math.log(x) / Math.log(1 + tasaPeriodo) - 1e-9) : null; }
+      else restantes = Math.ceil(saldo / pago - 1e-9);
+    }
+    const fin = restantes != null && proximo ? fechaPagoK(fmtD(proximo), c.frec, restantes - 1) : null;
+    /** Pagos programados que caen en el mes (solo mientras quede saldo). */
+    const compromisoEn = mes => {
+      if (liquidado || !(pago > 0)) return 0;
+      const k = idxMes(mes);
+      if (k < idxMes(hoy)) return pagos.filter(p => idxMes(p.d) === k).reduce((a, p) => a + (+p.monto || 0), 0);
+      const lim = fin || addMeses(hoy, 600);
+      return programadas.filter(f => idxMes(f) === k && f <= lim).length * pago;
+    };
+    return {
+      saldo, devengado, saldoHoy: saldo + devengado, pagado, interesPagado, capitalPagado, pagos,
+      pago, pagoCalc, porMes: pago * n / 12, n, proximo, restantes, fin, liquidado, compromisoEn,
+      avance: (+c.monto || 0) > 0 ? Math.min(1, Math.max(0, 1 - saldo / c.monto)) : 0,
+      atrasados: c.primera && !liquidado && pago > 0 ? Math.max(0, Math.ceil((vencidasProg * pago - pagadoDesdeRef) / pago - 1e-6)) : 0,
+      sinAmortizar: !liquidado && tasaPeriodo > 0 && pago > 0 && pago <= saldo * tasaPeriodo,
     };
   }
 
@@ -349,7 +489,7 @@ const Engine = (() => {
 
   return { IVA_INTERES, parseD, fmtD, hoyStr, addMeses, inicioMes, idxMes, diasEntre,
     mensualidad, saldoInsoluto, mesesParaLiquidar, vencidas, pagoEnMes, interesRevolvente, proximaFecha,
-    compra, tarjeta, tea, valorFuturo, retencion, tasaReal, proyeccion, cuenta, FACTOR, ingresoMensual };
+    compra, tarjeta, primerPagoDesdeCompra, totalCompra, otroCredito, fechaPagoK, PAGOS_ANIO, tea, valorFuturo, retencion, tasaReal, proyeccion, cuenta, FACTOR, ingresoMensual };
 })();
 
 /* ============================================================
@@ -671,7 +811,7 @@ if (typeof module !== 'undefined') module.exports = { Engine, CATS, SEGS, METODO
  * gráficas SVG y hojas modales. Sin dependencias externas.
  * ============================================================ */
 const ARTIFACT = window.__ARTIFACT__ === true;
-const VERSION = '1.3.0';
+const VERSION = '1.4.2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fMXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
@@ -697,13 +837,21 @@ function toast(msg) {
 }
 
 // ---------- Estado ----------
-const nuevoEstado = () => ({ v: 1, gastos: [], tarjetas: [], ingresos: [], cuentas: [], cfg: { metodo: '503020', pct: [50, 30, 20], inflacion: 4 } });
+const nuevoEstado = () => ({ v: 2, gastos: [], tarjetas: [], creditos: [], ingresos: [], cuentas: [], cfg: { metodo: '503020', pct: [50, 30, 20], inflacion: 4 } });
 let S = nuevoEstado();
 function migrar(d) {
   const b = nuevoEstado();
   const arr = x => Array.isArray(x) ? x : [];
-  return { ...b, ...d, gastos: arr(d.gastos), tarjetas: arr(d.tarjetas).map(t => ({ ...t, compras: arr(t.compras) })),
-    ingresos: arr(d.ingresos), cuentas: arr(d.cuentas), cfg: { ...b.cfg, ...(d.cfg || {}) },
+  // v1 → v2: los "créditos totales" que vivían en tarjetas pasan a Otros créditos
+  const color = x => /^#[0-9a-f]{6}$/i.test(x || '') ? x : '#5e5ce6'; // evita inyectar CSS/markup desde un respaldo
+  const tarjetas = arr(d.tarjetas), creditos = arr(d.creditos).map(c => ({ ...c, color: color(c.color), pagos: arr(c.pagos), campos: arr(c.campos) }));
+  tarjetas.filter(t => t.tipo === 'credito').forEach(t => creditos.push({
+    id: t.id, nombre: t.nombre, tipo: 'Préstamo', institucion: t.banco || '', monto: t.saldo || 0, saldoRef: 0, fechaRef: '',
+    inicio: Engine.hoyStr(), tasa: t.tasa || 0, iva: false, frec: 'mensual', plazo: 0, pago: t.pagoFijo || 0, primera: '',
+    color: '#5e5ce6', comentario: 'Migrado desde Tarjetas', campos: [], pagos: [] }));
+  return { ...b, ...d, v: 2, gastos: arr(d.gastos),
+    tarjetas: tarjetas.filter(t => t.tipo !== 'credito').map(t => ({ ...t, compras: arr(t.compras).map(c => ({ ...c, items: arr(c.items), pagos: arr(c.pagos) })) })),
+    creditos, ingresos: arr(d.ingresos), cuentas: arr(d.cuentas), cfg: { ...b.cfg, ...(d.cfg || {}) },
     presupuestoExcel: d.presupuestoExcel && Array.isArray(d.presupuestoExcel.lineas) ? d.presupuestoExcel : undefined };
 }
 
@@ -912,6 +1060,7 @@ const fld = (id, label, val = '', o = {}) => `<label class="fld${o.big ? ' big' 
   + `<input id="${id}" value="${esc(val)}" ${o.type ? `type="${o.type}"` : ''} ${o.im ? `inputmode="${o.im}"` : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} ${o.max ? `maxlength="${o.max}"` : ''} ${o.list ? `list="${o.list}"` : ''} autocomplete="off"></label>`;
 const sel = (id, label, opts, val, o = {}) => `<label class="fld"${o.cls ? ` data-c="${o.cls}"` : ''}><span>${esc(label)}</span><select id="${id}">`
   + opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`).join('') + `</select></label>`;
+const area = (id, label, v = '', o = {}) => `<label class="fld"><span>${esc(label)}</span><textarea id="${id}" rows="${o.rows || 2}" maxlength="${o.max || 500}" placeholder="${esc(o.ph || '')}">${esc(v)}</textarea></label>`;
 const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
 
 /* ============================================================
@@ -1070,11 +1219,12 @@ function snapshot(mes = new Date()) {
   const gastos = sum(gm, g => g.monto);
   const hoy = new Date();
   const tds = S.tarjetas.map(t => ({ t, d: Engine.tarjeta(t, hoy) }));
-  const compromisos = sum(tds, x => x.d.compromisoEn(mes));
+  const cds = (S.creditos || []).map(c => ({ c, d: Engine.otroCredito(c, hoy) }));
+  const compromisos = sum(tds, x => x.d.compromisoEn(mes)) + sum(cds, x => x.d.compromisoEn(mes));
   const ingreso = Engine.ingresoMensual(S.ingresos);
   const cs = S.cuentas.map(c => ({ c, d: Engine.cuenta(c, S.cfg.inflacion, hoy) }));
   const ahorro = sum(cs, x => x.d.valor);
-  const deuda = sum(tds, x => x.d.deuda);
+  const deuda = sum(tds, x => x.d.deuda) + sum(cds, x => x.d.saldoHoy);
   const soloT = tds.filter(x => x.t.tipo === 'tarjeta');
   const limite = sum(soloT, x => x.t.limite || 0), deudaTarj = sum(soloT, x => x.d.deuda);
   const nec = (a, b) => sum(S.gastos.filter(g => enMes(g, a, b) && CATS[g.cat]?.s === 'nec'), g => g.monto);
@@ -1082,7 +1232,7 @@ function snapshot(mes = new Date()) {
   const previos = [1, 2, 3].map(k => nec(Engine.addMeses(ini, -k), Engine.addMeses(ini, -k + 1))).filter(v => v > 0);
   const esencial = Math.max(nec(ini, fin), previos.length ? sum(previos) / previos.length : 0) + compromisos;
   return {
-    ini, gm, porCat, gastos, tds, compromisos, ingreso, cs, ahorro, deuda, limite, deudaTarj,
+    ini, gm, porCat, gastos, tds, cds, compromisos, ingreso, cs, ahorro, deuda, limite, deudaTarj,
     libre: ingreso - gastos - compromisos,
     tasaAhorro: ingreso > 0 ? (ingreso - gastos - compromisos) / ingreso * 100 : 0,
     ratioDeuda: ingreso > 0 ? compromisos / ingreso * 100 : 0,
@@ -1123,7 +1273,7 @@ function vResumen() {
   // Próximos pagos de tarjeta (31 días)
   const prox = s.tds.filter(x => x.t.tipo === 'tarjeta' && x.d.pagoNoIntereses > 0)
     .map(x => ({ n: x.t.nombre, f: x.d.limitePago, m: x.d.pagoNoIntereses }))
-    .concat(s.tds.filter(x => x.t.tipo === 'credito' && x.d.compromisoMes > 0).map(x => ({ n: x.t.nombre, f: null, m: x.d.compromisoMes })))
+    .concat(s.cds.filter(x => x.d.proximo && x.d.proximo <= Engine.addMeses(new Date(), 1)).map(x => ({ n: x.c.nombre, f: x.d.proximo, m: x.d.pago })))
     .sort((a, b) => (a.f || 9e15) - (b.f || 9e15));
 
   const neto = s.ahorro - s.deuda, maxPat = Math.max(s.ahorro, s.deuda, 1);
@@ -1149,7 +1299,7 @@ function vResumen() {
       ${fig(barras(cols, s.ingreso ? { v: s.ingreso, label: `Ingreso ${fCompact.format(s.ingreso)}` } : null), 210, 'Gasto mensual contra ingreso')}
       <div class="sub" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"><span><span class="dot" style="display:inline-block;background:var(--acc)"></span> Gastos</span><span><span class="dot" style="display:inline-block;background:#7a5cff"></span> Mensualidades</span><span class="ok">- - Ingreso mensual</span></div>
     </div>
-    ${prox.length ? `<div class="card"><h2>Próximos pagos</h2>${prox.map(p => `<div class="row"><div class="grow"><b>${esc(p.n)}</b><div class="sub">${p.f ? 'Límite ' + esc(fDia.format(p.f)) : 'Pago mensual fijo'}</div></div><b class="num">${mxn(p.m)}</b></div>`).join('')}<p class="note" style="margin-bottom:0">En tarjetas es el pago para no generar intereses: saldo del periodo + mensualidades.</p></div>` : ''}
+    ${prox.length ? `<div class="card"><h2>Próximos pagos</h2>${prox.map(p => `<div class="row"><div class="grow"><b>${esc(p.n)}</b><div class="sub">${p.f ? 'Fecha ' + esc(fDia.format(p.f)) : 'Pago fijo'}</div></div><b class="num">${mxn(p.m)}</b></div>`).join('')}<p class="note" style="margin-bottom:0">En tarjetas es el pago para no generar intereses: saldo del periodo + mensualidades.</p></div>` : ''}
     <div class="card"><h2>Patrimonio neto</h2>
       <div class="big num ${neto >= 0 ? 'ok' : 'bad'}" style="font-size:30px;font-weight:750">${mxn(neto)}</div>
       <div class="row"><span class="grow">Ahorros</span><b class="num">${mxn(s.ahorro)}</b></div>${barra(s.ahorro, maxPat, 'var(--ok)')}
@@ -1164,7 +1314,7 @@ function gastosFiltrados() {
     const d = Engine.parseD(g.fecha);
     if (d < ini || d >= fin) return false;
     if (ui.filtro && g.cat !== ui.filtro) return false;
-    if (q && !(`${g.nota || ''} ${CATS[g.cat]?.n || ''} ${nombreTarjeta(g.tarjeta)}`.toLowerCase().includes(q))) return false;
+    if (q && !(`${g.nota || ''} ${g.comentario || ''} ${CATS[g.cat]?.n || ''} ${nombreTarjeta(g.tarjeta)}`.toLowerCase().includes(q))) return false;
     return true;
   }).sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
@@ -1176,7 +1326,7 @@ function listaGastos() {
     + (gs.length ? dias.map(d => `<div class="card"><h2 class="cap">${esc(fDiaL.format(Engine.parseD(d)))}</h2>`
       + gs.filter(g => g.fecha === d).map(g => {
         const c = CATS[g.cat] || CATS.otros;
-        return `<div class="row tap" data-act="editGasto" data-id="${esc(g.id)}"><span class="dot" style="background:${c.c}"></span><div class="grow"><b>${esc(g.nota || c.n)}</b><div class="sub">${esc(c.n)} · ${esc(METODO_PAGO[g.met] || '')}${g.tarjeta ? ' · ' + esc(nombreTarjeta(g.tarjeta)) : ''}</div></div><b class="num">${mxn(g.monto)}</b></div>`;
+        return `<div class="row tap" data-act="editGasto" data-id="${esc(g.id)}"><span class="dot" style="background:${c.c}"></span><div class="grow"><b>${esc(g.nota || c.n)}</b><div class="sub">${esc(c.n)} · ${esc(METODO_PAGO[g.met] || '')}${g.tarjeta ? ' · ' + esc(nombreTarjeta(g.tarjeta)) : ''}</div>${g.comentario ? `<div class="coment">${esc(g.comentario)}</div>` : ''}</div><b class="num">${mxn(g.monto)}</b></div>`;
       }).join('') + '</div>').join('')
       : '<div class="card empty"><b>Sin gastos</b>No hay movimientos con este filtro.</div>');
 }
@@ -1190,30 +1340,53 @@ function vGastos() {
 }
 
 // ---------------- Tarjetas ----------------
+const PAL = ['#2f6bff', '#00c7b7', '#ff9f0a', '#bf5af2', '#ff375f', '#30d158', '#ffcc00', '#64d2ff'];
+const segCreditos = activo => `<div class="seg" style="margin:0 0 14px">${[['tarjetas', 'Tarjetas'], ['creditos', 'Otros créditos']].map(([h, n]) => `<button data-act="ir" data-h="${h}" aria-pressed="${activo === h}">${n}</button>`).join('')}</div>`;
+const ESTADO_TAG = { adelantada: ['msi', 'Adelantada'], atrasada: ['atr', 'Atrasada'], liquidada: ['', 'Liquidada'] };
+const tagEstado = e => ESTADO_TAG[e] ? `<span class="tag ${ESTADO_TAG[e][0]}">${ESTADO_TAG[e][1]}</span>` : '';
+
+/** Mensualidades de tarjetas y créditos de los próximos 12 meses, apiladas. */
+function graficaCompromisos(tds, cds) {
+  const hoy = new Date();
+  const series = tds.map(x => ({ n: x.t.nombre, f: m => x.d.compromisoEn(m) })).concat(cds.map(x => ({ n: x.c.nombre, f: m => x.d.compromisoEn(m), c: x.c.color })));
+  const meses = [...Array(12)].map((_, k) => Engine.addMeses(Engine.inicioMes(hoy), k));
+  const cols = meses.map(m => ({ label: fMesC.format(m).replace('.', '').slice(0, 3), parts: series.map((x, i) => ({ v: x.f(m), c: x.c || PAL[i % PAL.length], n: x.n })) }));
+  if (!cols.some(c => c.parts.some(p => p.v > 0))) return '';
+  return `<div class="card"><h2>Pagos de los próximos 12 meses</h2>${fig(barras(cols), 200, 'Pagos por mes')}<div class="sub" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">${series.map((x, i) => `<span><span class="dot" style="display:inline-block;background:${x.c || PAL[i % PAL.length]}"></span> ${esc(x.n)}</span>`).join('')}</div><p class="note" style="margin-bottom:0">Cada escalón hacia abajo es dinero que se libera cuando termina una compra a meses o un crédito.</p></div>`;
+}
+
 function vTarjetas() {
   if (ui.det?.tipo === 'tarjeta') return vDetalleTarjeta(ui.det.id);
   const hoy = new Date();
   const tds = S.tarjetas.map(t => ({ t, d: Engine.tarjeta(t, hoy) }));
-  const acciones = btnIcon('nuevaTarjeta', 'mas', 'Agregar tarjeta o crédito', true);
-  if (!tds.length) return { titulo: 'Tarjetas', acciones, html: `<div class="card empty"><b>Sin tarjetas ni créditos</b>Agrega una tarjeta con sus compras a meses, o solo el total de un crédito.<button class="btn" data-act="nuevaTarjeta">Agregar</button></div>` };
-  const soloT = tds.filter(x => x.t.tipo === 'tarjeta');
-  const lim = sum(soloT, x => x.t.limite || 0), dT = sum(soloT, x => x.d.deuda), util = lim ? dT / lim * 100 : 0;
-  const PAL = ['var(--acc)', '#7a5cff', '#ff9f0a', '#2f8f9d', '#7b5ea7', '#5b8c6e', '#b5658a'];
-  const meses = [...Array(12)].map((_, k) => Engine.addMeses(Engine.inicioMes(hoy), k));
-  const cols = meses.map(m => ({ label: fMesC.format(m).replace('.', '').slice(0, 3), parts: tds.map((x, i) => ({ v: x.d.compromisoEn(m), c: PAL[i % PAL.length], n: x.t.nombre })) }));
-  const hayMens = cols.some(c => c.parts.some(p => p.v > 0));
-  return { titulo: 'Tarjetas', acciones, html: `
-    <div class="card hero"><h2>Deuda total</h2><div class="big num">${mxn(sum(tds, x => x.d.deuda))}</div>
+  const cds = S.creditos.map(c => ({ c, d: Engine.otroCredito(c, hoy) }));
+  const acciones = btnIcon('nuevaTarjeta', 'mas', 'Agregar tarjeta', true);
+  if (!tds.length) return { titulo: 'Tarjetas', acciones, html: segCreditos('tarjetas') + `<div class="card empty"><b>Sin tarjetas</b>Agrega una tarjeta con sus compras a meses. Préstamos y otros créditos van en la otra pestaña.<button class="btn" data-act="nuevaTarjeta">Agregar tarjeta</button></div>` };
+  const lim = sum(tds, x => x.t.limite || 0), dT = sum(tds, x => x.d.deuda), util = lim ? dT / lim * 100 : 0;
+  const atrasadas = tds.flatMap(x => x.d.compras.filter(c => c.d.estado === 'atrasada').map(c => c.desc));
+  return { titulo: 'Tarjetas', acciones, html: segCreditos('tarjetas') + `
+    <div class="card hero"><h2>Deuda en tarjetas</h2><div class="big num">${mxn(dT)}</div>
       <div class="row"><span class="grow">Mensualidades este mes</span><b class="num">${mxn(sum(tds, x => x.d.compromisoMes))}</b></div>
       <div class="row"><span class="grow">Pago para no generar intereses</span><b class="num">${mxn(sum(tds, x => x.d.pagoNoIntereses))}</b></div>
       ${lim ? `<div class="row"><span class="grow">Crédito disponible</span><b class="num">${mxn(Math.max(0, lim - dT))}</b></div><div class="sub" style="margin:4px 0">Uso de líneas: <b class="${colorNivel(util, 30, 50, false)}">${pct(util)}</b></div>${barra(dT, lim, util > 50 ? 'var(--bad)' : util > 30 ? 'var(--warn)' : 'var(--ok)')}` : ''}
     </div>
-    ${hayMens ? `<div class="card"><h2>Mensualidades de los próximos 12 meses</h2>${fig(barras(cols), 200, 'Mensualidades por mes')}<div class="sub" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">${tds.map((x, i) => `<span><span class="dot" style="display:inline-block;background:${PAL[i % PAL.length]}"></span> ${esc(x.t.nombre)}</span>`).join('')}</div><p class="note" style="margin-bottom:0">Cada escalón hacia abajo es dinero que se libera cuando termina una compra a meses.</p></div>` : ''}
-    <div class="card"><h2>Tarjetas y créditos</h2>${tds.map(({ t, d }) => `
-      <div class="row tap" data-act="verTarjeta" data-id="${esc(t.id)}" style="flex-wrap:wrap"><div class="grow"><b>${esc(t.nombre)}</b><div class="sub">${t.tipo === 'tarjeta' ? `${esc(t.banco || 'Tarjeta')}${t.ult4 ? ' ·· ' + esc(t.ult4) : ''} · ${d.compras.filter(c => c.d.activa).length} a meses` : `Crédito · ${d.mesesLiquidar == null ? 'el pago no cubre intereses' : d.mesesLiquidar + ' meses restantes'}`}</div></div>
-      <div class="r"><b class="num">${mxn(d.deuda)}</b><div class="sub num">${t.tipo === 'tarjeta' ? 'de ' + mxn0(t.limite) : mxn0(t.pagoFijo) + '/mes'}</div></div>
-      ${t.tipo === 'tarjeta' && t.limite ? `<div style="flex-basis:100%">${barra(d.deuda, t.limite, d.util > 50 ? 'var(--bad)' : d.util > 30 ? 'var(--warn)' : 'var(--ok)')}</div>` : ''}</div>`).join('')}
+    ${atrasadas.length ? `<div class="alert l2"><b>Compras a meses atrasadas</b><span>${esc(atrasadas.join(', '))}</span></div>` : ''}
+    ${graficaCompromisos(tds, cds)}
+    <div class="card"><h2>Tarjetas</h2>${tds.map(({ t, d }) => `
+      <div class="row tap" data-act="verTarjeta" data-id="${esc(t.id)}" style="flex-wrap:wrap"><div class="grow"><b>${esc(t.nombre)}</b><div class="sub">${esc(t.banco || 'Tarjeta')}${t.ult4 ? ' ·· ' + esc(t.ult4) : ''} · ${d.compras.filter(c => c.d.activa).length} a meses</div></div>
+      <div class="r"><b class="num">${mxn(d.deuda)}</b><div class="sub num">de ${mxn0(t.limite)}</div></div>
+      ${t.limite ? `<div style="flex-basis:100%">${barra(d.deuda, t.limite, d.util > 50 ? 'var(--bad)' : d.util > 30 ? 'var(--warn)' : 'var(--ok)')}</div>` : ''}</div>`).join('')}
     </div>` };
+}
+
+function filaCompra(t, c) {
+  const n = (c.items || []).length;
+  return `<div class="row tap" data-act="verCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}" style="flex-wrap:wrap;${c.d.activa ? '' : 'opacity:.55'}">
+    <div class="grow"><b>${esc(c.desc)}</b> <span class="tag ${c.tasa ? '' : 'msi'}">${c.tasa ? pct(c.tasa) + ' anual' : 'MSI'}</span> ${c.d.manual ? tagEstado(c.d.estado) : ''}
+      <div class="sub">${mxn(c.d.pago)}/mes · ${c.d.pagadas}/${c.meses}${n ? ` · ${n} artículo${n > 1 ? 's' : ''}` : ''}${c.fechaCompra ? ' · compra ' + esc(fDia.format(Engine.parseD(c.fechaCompra))) : ''}</div>
+      ${c.comentario ? `<div class="coment">${esc(c.comentario)}</div>` : ''}</div>
+    <div class="r"><b class="num">${mxn(c.d.porPagar)}</b><div class="sub">${c.d.activa ? 'termina ' + esc(fMesA.format(c.d.ultima)) : 'liquidada'}</div></div>
+    <div style="flex-basis:100%">${barra(c.d.pagado, c.d.total + (c.d.intereses || 0), 'var(--ok)')}</div></div>`;
 }
 
 function vDetalleTarjeta(id) {
@@ -1221,12 +1394,19 @@ function vDetalleTarjeta(id) {
   if (!t) { ui.det = null; return vTarjetas(); }
   const d = Engine.tarjeta(t, new Date());
   const filas = (pares) => pares.map(([l, v, c = '']) => `<div class="row"><span class="grow">${l}</span><b class="num ${c}">${v}</b></div>`).join('');
-  const compras = [...d.compras].sort((a, b) => (b.d.activa - a.d.activa) || a.primera.localeCompare(b.primera));
+  const compras = [...d.compras].sort((a, b) => (b.d.activa - a.d.activa) || (b.fechaCompra || b.primera).localeCompare(a.fechaCompra || a.primera));
+  const msi = compras.filter(c => !(c.tasa > 0)), conInt = compras.filter(c => c.tasa > 0);
+  // Periodo de facturación actual: del día siguiente al último corte hasta el próximo corte
+  const sigCorte = d.corte, antCorte = Engine.addMeses(sigCorte, -1);
+  const per = { ini: new Date(antCorte.getFullYear(), antCorte.getMonth(), Math.min(t.corte || 1, new Date(antCorte.getFullYear(), antCorte.getMonth() + 1, 0).getDate()) + 1), fin: sigCorte };
+  const deTarjeta = S.gastos.filter(g => g.met === 'credito' && g.tarjeta === t.id);
+  const contado = deTarjeta.filter(g => { const f = Engine.parseD(g.fecha); return f >= per.ini && f <= per.fin; }).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const anteriores = deTarjeta.filter(g => Engine.parseD(g.fecha) < per.ini).length;
   return { titulo: t.nombre, back: 'Tarjetas', acciones: `<button class="ib" data-act="editTarjeta" data-id="${esc(t.id)}" aria-label="Editar" style="width:auto;padding:0 14px;font-size:15px">Editar</button>`, html: `
-    <div class="card hero"><h2>${t.tipo === 'tarjeta' ? esc(t.banco || 'Tarjeta') + (t.ult4 ? ' ·· ' + esc(t.ult4) : '') : 'Crédito total'}</h2><div class="big num">${mxn(d.deuda)}</div><div class="sub">Deuda total</div>
-      ${t.tipo === 'tarjeta' && t.limite ? `<div style="margin-top:10px">${barra(d.deuda, t.limite, d.util > 50 ? 'var(--bad)' : d.util > 30 ? 'var(--warn)' : 'var(--ok)')}</div><div class="sub num" style="margin-top:4px">${pct(d.util)} usado · ${mxn(d.disponible)} disponible de ${mxn0(t.limite)}</div>` : ''}
+    <div class="card hero"><h2>${esc(t.banco || 'Tarjeta') + (t.ult4 ? ' ·· ' + esc(t.ult4) : '')}</h2><div class="big num">${mxn(d.deuda)}</div><div class="sub">Deuda total</div>
+      ${t.limite ? `<div style="margin-top:10px">${barra(d.deuda, t.limite, d.util > 50 ? 'var(--bad)' : d.util > 30 ? 'var(--warn)' : 'var(--ok)')}</div><div class="sub num" style="margin-top:4px">${pct(d.util)} usado · ${mxn(d.disponible)} disponible de ${mxn0(t.limite)}</div>` : ''}
     </div>
-    ${t.tipo === 'tarjeta' ? `<div class="card"><h2>Este periodo</h2>${filas([
+    <div class="card"><h2>Este periodo</h2>${filas([
       ['Saldo del periodo (sin meses)', mxn(t.saldo)],
       ['Mensualidades del mes', mxn(d.compromisoMes)],
       ['Pago para no generar intereses', mxn(d.pagoNoIntereses), 'acc'],
@@ -1234,20 +1414,79 @@ function vDetalleTarjeta(id) {
       ['Fecha límite de pago', fDia.format(d.limitePago)],
       ['Diferido pendiente (capital)', mxn(d.diferido)],
       ...(t.saldo > 0 && t.tasa > 0 ? [['Interés + IVA si no pagas el saldo', '≈ ' + mxn(d.interesMes) + '/mes', 'bad']] : []),
-    ])}<button class="btn alt" type="button" data-act="pagoTarjeta" data-id="${esc(t.id)}">Registrar pago</button></div>
-    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Compras a meses</h2><button class="chip" data-act="nuevaCompra" data-id="${esc(t.id)}">+ Agregar</button></div>
-      ${compras.length ? compras.map(c => `<div class="row tap" data-act="editCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}" style="flex-wrap:wrap;${c.d.activa ? '' : 'opacity:.55'}">
-        <div class="grow"><b>${esc(c.desc)}</b> <span class="tag ${c.tasa ? '' : 'msi'}">${c.tasa ? pct(c.tasa) + ' anual' : 'MSI'}</span><div class="sub num">${mxn(c.d.pago)}/mes · ${c.d.pagadas}/${c.meses} · ${c.d.activa ? 'termina ' + esc(fMesA.format(c.d.ultima)) : 'liquidada'}</div></div>
-        <div class="r"><b class="num">${mxn(c.d.porPagar)}</b><div class="sub">por pagar</div></div>
-        <div style="flex-basis:100%">${barra(c.d.pagadas, c.meses, 'var(--ok)')}</div></div>`).join('') : '<div class="empty" style="padding:12px">Sin compras a meses.</div>'}
-    </div>` : `<div class="card"><h2>Crédito</h2>${filas([
-      ['Saldo pendiente', mxn(t.saldo)],
-      ['Pago mensual', mxn(t.pagoFijo)],
-      ['Tasa anual', pct(t.tasa)],
-      ['Meses para liquidar', d.mesesLiquidar == null ? 'Nunca: el pago no cubre los intereses' : String(d.mesesLiquidar), d.mesesLiquidar == null ? 'bad' : ''],
-      ...(d.mesesLiquidar ? [['Intereses que faltan por pagar', '≈ ' + mxn(Math.max(0, t.pagoFijo * d.mesesLiquidar - t.saldo))]] : []),
-    ])}<button class="btn alt" type="button" data-act="pagoTarjeta" data-id="${esc(t.id)}">Registrar pago / actualizar saldo</button></div>`}
-    <button class="btn danger" type="button" data-act="delTarjeta" data-id="${esc(t.id)}">Eliminar ${t.tipo === 'tarjeta' ? 'tarjeta' : 'crédito'}</button>` };
+    ])}<button class="btn alt" type="button" data-act="pagoTarjeta" data-id="${esc(t.id)}">Registrar pago al saldo</button></div>
+    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Compras de un solo pago</h2><button class="chip" data-act="compraContado" data-id="${esc(t.id)}">+ Agregar</button></div>
+      <div class="sub" style="margin-bottom:4px">Periodo del ${esc(fDia.format(per.ini))} al ${esc(fDia.format(per.fin))} · <b class="num">${mxn(sum(contado, g => g.monto))}</b> en ${contado.length} compra${contado.length === 1 ? '' : 's'}</div>
+      ${contado.length ? contado.map(g => { const k = CATS[g.cat] || CATS.otros; return `<div class="row tap" data-act="editGasto" data-id="${esc(g.id)}"><span class="dot" style="background:${k.c}"></span><div class="grow"><b>${esc(g.nota || k.n)}</b><div class="sub">${esc(fDia.format(Engine.parseD(g.fecha)))} · ${esc(k.n)}${g.sumado ? '' : ' · no sumada al saldo'}</div>${g.comentario ? `<div class="coment">${esc(g.comentario)}</div>` : ''}</div><b class="num">${mxn(g.monto)}</b></div>`; }).join('') : '<div class="empty" style="padding:12px">Sin compras de contado en este periodo.</div>'}
+      ${anteriores ? `<p class="note" style="margin-bottom:0">${anteriores} compra${anteriores === 1 ? '' : 's'} de periodos anteriores en la pestaña Gastos.</p>` : ''}
+    </div>
+    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Meses sin intereses</h2><button class="chip" data-act="nuevaCompraMsi" data-id="${esc(t.id)}">+ Agregar</button></div>
+      ${msi.length ? `<div class="sub" style="margin-bottom:4px">${msi.filter(c => c.d.activa).length} activas · <b class="num">${mxn(sum(msi, c => c.d.porPagar))}</b> por pagar · <b class="num">${mxn(sum(msi, c => c.d.pagoEn(new Date())))}</b> este mes</div>` + msi.map(c => filaCompra(t, c)).join('') : '<div class="empty" style="padding:12px">Sin compras a meses sin intereses.</div>'}
+    </div>
+    <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Meses con intereses</h2><button class="chip" data-act="nuevaCompraInt" data-id="${esc(t.id)}">+ Agregar</button></div>
+      ${conInt.length ? `<div class="sub" style="margin-bottom:4px"><b class="num">${mxn(sum(conInt, c => c.d.porPagar))}</b> por pagar · intereses totales <b class="num bad">${mxn(sum(conInt, c => c.d.intereses))}</b></div>` + conInt.map(c => filaCompra(t, c)).join('') : '<div class="empty" style="padding:12px">Sin compras con intereses.</div>'}
+    </div>
+    <button class="btn danger" type="button" data-act="delTarjeta" data-id="${esc(t.id)}">Eliminar tarjeta</button>` };
+}
+
+// ---------------- Otros créditos ----------------
+const FREC_CRED = { semanal: 'Semanal', catorcenal: 'Catorcenal', quincenal: 'Quincenal', mensual: 'Mensual', bimestral: 'Bimestral', trimestral: 'Trimestral', semestral: 'Semestral', anual: 'Anual' };
+function vCreditos() {
+  if (ui.det?.tipo === 'credito') return vDetalleCredito(ui.det.id);
+  const hoy = new Date();
+  const cds = S.creditos.map(c => ({ c, d: Engine.otroCredito(c, hoy) }));
+  const acciones = btnIcon('nuevoCredito', 'mas', 'Agregar crédito', true);
+  if (!cds.length) return { titulo: 'Otros créditos', acciones, html: segCreditos('creditos') + `<div class="card empty"><b>Sin créditos</b>Préstamos personales, de nómina, automotriz, hipoteca, tiendas departamentales, un préstamo familiar… Tú defines cada dato.<button class="btn" data-act="nuevoCredito">Agregar crédito</button></div>` };
+  const activos = cds.filter(x => !x.d.liquidado);
+  const atr = cds.filter(x => x.d.atrasados > 0);
+  return { titulo: 'Otros créditos', acciones, html: segCreditos('creditos') + `
+    <div class="card hero"><h2>Saldo total</h2><div class="big num">${mxn(sum(cds, x => x.d.saldoHoy))}</div>
+      <div class="row"><span class="grow">Pagos este mes</span><b class="num">${mxn(sum(cds, x => x.d.compromisoEn(hoy)))}</b></div>
+      <div class="row"><span class="grow">Equivalente mensual</span><b class="num">${mxn(sum(activos, x => x.d.porMes))}</b></div>
+      <div class="row"><span class="grow">Pagado a la fecha</span><b class="num ok">${mxn(sum(cds, x => x.d.pagado))}</b></div>
+    </div>
+    ${atr.length ? `<div class="alert l2"><b>Pagos sin registrar</b><span>${esc(atr.map(x => `${x.c.nombre} (${x.d.atrasados})`).join(', '))}. Regístralos si ya los hiciste.</span></div>` : ''}
+    ${graficaCompromisos([], cds)}
+    <div class="card"><h2>Créditos</h2>${cds.map(({ c, d }) => `
+      <div class="row tap" data-act="verCredito" data-id="${esc(c.id)}" style="flex-wrap:wrap;${d.liquidado ? 'opacity:.55' : ''}"><span class="dot" style="background:${esc(c.color || '#5e5ce6')}"></span>
+        <div class="grow"><b>${esc(c.nombre)}</b> ${d.atrasados ? '<span class="tag atr">Atrasado</span>' : ''}<div class="sub">${esc(c.tipo || 'Crédito')}${c.institucion ? ' · ' + esc(c.institucion) : ''}${d.proximo ? ' · próximo ' + esc(fDia.format(d.proximo)) : d.liquidado ? ' · liquidado' : ''}</div></div>
+        <div class="r"><b class="num">${mxn(d.saldoHoy)}</b><div class="sub num">${d.pago ? mxn0(d.pago) + ' ' + esc((FREC_CRED[c.frec] || '').toLowerCase()) : ''}</div></div>
+        <div style="flex-basis:100%">${barra(d.avance, 1, esc(c.color || 'var(--ok)'))}</div></div>`).join('')}</div>` };
+}
+
+function vDetalleCredito(id) {
+  const c = S.creditos.find(x => x.id === id);
+  if (!c) { ui.det = null; return vCreditos(); }
+  const d = Engine.otroCredito(c, new Date());
+  const filas = pares => pares.filter(Boolean).map(([l, v, cl = '']) => `<div class="row"><span class="grow">${esc(l)}</span><b class="num ${cl}" style="white-space:normal;text-align:right">${esc(v)}</b></div>`).join('');
+  const pagos = [...d.pagos].reverse();
+  return { titulo: c.nombre, back: 'Otros créditos', acciones: `<button class="ib" data-act="editCredito" data-id="${esc(c.id)}" style="width:auto;padding:0 14px;font-size:15px">Editar</button>`, html: `
+    <div class="card hero"><h2>${esc(c.tipo || 'Crédito')}${c.institucion ? ' · ' + esc(c.institucion) : ''}</h2><div class="big num">${mxn(d.saldoHoy)}</div>
+      <div class="sub">Saldo a hoy${d.devengado > 0.5 ? ` (incluye ${mxn(d.devengado)} de interés generado desde el último pago)` : ''}</div>
+      <div style="margin-top:10px">${barra(d.avance, 1, esc(c.color || 'var(--ok)'))}</div><div class="sub num" style="margin-top:4px">${pct(d.avance * 100, 0)} pagado de ${mxn0(c.monto)}</div>
+      <button class="btn" type="button" data-act="pagoCredito" data-id="${esc(c.id)}">Registrar pago</button></div>
+    ${d.atrasados ? `<div class="alert l2"><b>${d.atrasados} pago${d.atrasados > 1 ? 's' : ''} programado${d.atrasados > 1 ? 's' : ''} sin registrar</b><span>Según la fecha del primer pago y la frecuencia.</span></div>` : ''}
+    ${d.sinAmortizar ? '<div class="alert l2"><b>El pago no cubre los intereses</b><span>Con este pago la deuda no baja. Revisa la tasa o el monto.</span></div>' : ''}
+    <div class="card"><h2>Plan</h2>${filas([
+      ['Pago', d.pago ? `${mxn(d.pago)} ${(FREC_CRED[c.frec] || '').toLowerCase()}` + (c.pago > 0 ? '' : ' (calculado)') : 'Sin definir'],
+      ['Equivale al mes', mxn(d.porMes)],
+      d.proximo && ['Próximo pago', fDiaL.format(d.proximo)],
+      d.restantes != null && ['Pagos restantes', String(d.restantes)],
+      d.fin && ['Terminas aprox.', fMesA.format(d.fin)],
+      c.plazo > 0 && ['Plazo', `${c.plazo} pagos`],
+      ['Tasa anual', c.tasa ? pct(c.tasa, 2) + (c.iva ? ' + IVA' : '') : 'Sin intereses'],
+      ['Monto original', mxn(c.monto)],
+      c.inicio && ['Fecha de inicio', fDia.format(Engine.parseD(c.inicio))],
+      c.saldoRef > 0 && ['Saldo de referencia', `${mxn(c.saldoRef)} al ${fDia.format(Engine.parseD(c.fechaRef))}`],
+    ])}</div>
+    <div class="card"><h2>Pagado</h2>${filas([
+      ['Total pagado', mxn(d.pagado), 'ok'],
+      c.tasa > 0 && ['A capital', mxn(d.capitalPagado)],
+      c.tasa > 0 && ['A intereses', mxn(d.interesPagado), 'bad'],
+    ])}</div>
+    ${(c.campos || []).length || c.comentario ? `<div class="card"><h2>Datos personalizados</h2>${filas((c.campos || []).map(f => [f.k, f.v]))}${c.comentario ? `<div class="coment" style="margin-top:8px">${esc(c.comentario)}</div>` : ''}</div>` : ''}
+    <div class="card"><h2>Pagos registrados (${pagos.length})</h2>${pagos.length ? pagos.map(p => `<div class="row"><div class="grow"><b class="num">${mxn(p.monto)}</b><div class="sub">${esc(fDiaL.format(p.d))}</div>${p.comentario ? `<div class="coment">${esc(p.comentario)}</div>` : ''}</div><button class="ib" style="width:36px;height:36px;color:var(--bad)" data-act="delPagoCredito" data-id="${esc(c.id)}" data-p="${esc(p.id)}" aria-label="Eliminar pago">×</button></div>`).join('') : '<div class="empty" style="padding:12px">Aún no registras pagos.</div>'}</div>
+    <button class="btn danger" type="button" data-act="delCredito" data-id="${esc(c.id)}">Eliminar crédito</button>` };
 }
 
 // ---------------- Presupuesto ----------------
@@ -1258,7 +1497,7 @@ function htmlPropuesta() {
   const p = excel ? presupuestoExcel(S.presupuestoExcel, { ingreso: s.ingreso, compromisos: s.compromisos, real: s.porCat }, mxn0) : generarPresupuesto({
     ingreso: s.ingreso, compromisos: s.compromisos, ahorro: s.ahorro, real: s.porCat, pct: pctPresupuesto(),
     deudas: s.tds.filter(x => x.t.tipo === 'tarjeta').map(x => ({ nombre: x.t.nombre, saldo: x.t.saldo || 0, tasa: x.t.tasa || 0 }))
-      .concat(s.tds.filter(x => x.t.tipo === 'credito').map(x => ({ nombre: x.t.nombre, saldo: x.t.saldo || 0, tasa: x.t.tasa || 0 }))),
+      .concat(s.cds.map(x => ({ nombre: x.c.nombre, saldo: x.d.saldoHoy, tasa: x.c.tasa || 0 }))),
   }, mxn0);
   const base = excel ? p.base : p.ingreso;
   const alertas = p.alertas.length ? `<div class="card"><h2>Recomendaciones</h2>${p.alertas.map(a => `<div class="alert l${a.nivel}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></div>`).join('')}</div>` : '';
@@ -1397,14 +1636,14 @@ function vAjustes() {
     <p class="note" style="text-align:center">Mis Finanzas ${VERSION} · sin servidores, sin rastreo</p>` };
 }
 
-const VISTAS = { resumen: vResumen, gastos: vGastos, tarjetas: vTarjetas, presupuesto: vPresupuesto, ahorros: vAhorros, ajustes: vAjustes };
+const VISTAS = { resumen: vResumen, gastos: vGastos, tarjetas: vTarjetas, creditos: vCreditos, presupuesto: vPresupuesto, ahorros: vAhorros, ajustes: vAjustes };
 const ruta = () => { const h = location.hash.slice(1); return VISTAS[h] ? h : 'resumen'; };
 
 function render() {
   observers.forEach(o => o.disconnect()); observers = []; charts = [];
   const r = ruta();
   document.querySelectorAll('#tabs a').forEach(a => {
-    if (a.dataset.tab === (r === 'ajustes' ? 'resumen' : r)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.dataset.tab === ({ ajustes: 'resumen', creditos: 'tarjetas' }[r] || r)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   const v = VISTAS[r]();
   $('#titulo').textContent = v.titulo;
@@ -1431,21 +1670,22 @@ const ajustarSaldo = (tid, delta) => { const t = S.tarjetas.find(x => x.id === t
 const cambio = () => { guardar(); render(); };
 
 // ---------- Gasto ----------
-function editorGasto(id) {
+function editorGasto(id, preset = {}) {
   const g = S.gastos.find(x => x.id === id);
   const tarjs = S.tarjetas.filter(t => t.tipo === 'tarjeta');
-  const met = g ? g.met : 'debito';
-  hoja(g ? 'Editar gasto' : 'Nuevo gasto', `
+  const met = g ? g.met : (preset.tarjeta ? 'credito' : 'debito');
+  hoja(g ? 'Editar gasto' : preset.tarjeta ? 'Compra de un solo pago' : 'Nuevo gasto', `
     ${fld('fMonto', 'Monto', g ? g.monto : '', { im: 'decimal', ph: '0.00', big: true })}
     ${sel('fCat', 'Categoría', Object.entries(CATS).map(([k, v]) => [k, v.n]), g ? g.cat : 'supermercado')}
     ${fld('fFecha', 'Fecha', g ? g.fecha : Engine.hoyStr(), { type: 'date' })}
     ${sel('fMet', 'Método de pago', Object.entries(METODO_PAGO), met)}
     <div id="wTarj" ${met === 'credito' ? '' : 'hidden'}>
-      ${tarjs.length ? sel('fTarj', 'Tarjeta', [['', 'Sin especificar'], ...tarjs.map(t => [t.id, t.nombre])], g?.tarjeta || tarjs[0].id)
+      ${tarjs.length ? sel('fTarj', 'Tarjeta', [['', 'Sin especificar'], ...tarjs.map(t => [t.id, t.nombre])], g?.tarjeta || preset.tarjeta || tarjs[0].id)
         + `<label class="chk"><input type="checkbox" id="fSumar" ${!g || g.sumado ? 'checked' : ''}> Sumar al saldo de la tarjeta</label>` : '<p class="note">Aún no tienes tarjetas registradas.</p>'}
       <p class="note">¿Es a meses? Regístralo como compra a meses dentro de la tarjeta para repartirlo en mensualidades.</p>
     </div>
-    ${fld('fNota', 'Nota (opcional)', g?.nota || '', { max: 80, ph: 'Ej. despensa semanal' })}
+    ${fld('fNota', 'Concepto (opcional)', g?.nota || '', { max: 80, ph: 'Ej. despensa semanal' })}
+    ${area('fCom', 'Comentario (opcional)', g?.comentario || '', { ph: 'Detalles, a quién, para qué…' })}
     <p class="err" id="fErr"></p>
     ${g ? `<button class="btn danger" type="button" data-act="delGasto" data-id="${esc(g.id)}">Eliminar gasto</button>` : ''}`,
   () => {
@@ -1456,7 +1696,7 @@ function editorGasto(id) {
     const sumado = !!tarjeta && !!$('#fSumar')?.checked;
     if (g && g.sumado && g.tarjeta) ajustarSaldo(g.tarjeta, -g.monto);
     if (sumado) ajustarSaldo(tarjeta, monto);
-    const datos = { id: g?.id || uid(), monto, cat: val('fCat'), fecha, met: m, tarjeta, sumado, nota: val('fNota') };
+    const datos = { id: g?.id || uid(), monto, cat: val('fCat'), fecha, met: m, tarjeta, sumado, nota: val('fNota'), comentario: val('fCom') };
     if (g) Object.assign(g, datos); else S.gastos.push(datos);
     cambio();
   }, { mount() {
@@ -1465,100 +1705,252 @@ function editorGasto(id) {
   } });
 }
 
-// ---------- Tarjeta / crédito ----------
+// ---------- Tarjeta ----------
 function editorTarjeta(id) {
   const t = S.tarjetas.find(x => x.id === id);
-  const tipo = t ? t.tipo : 'tarjeta';
-  hoja(t ? 'Editar' : 'Nueva tarjeta o crédito', `
-    <input type="hidden" id="fTipo" value="${tipo}">
-    <div class="seg" style="margin-bottom:12px">${['tarjeta', 'credito'].map(k => `<button type="button" data-tipo="${k}" aria-pressed="${tipo === k}">${k === 'tarjeta' ? 'Tarjeta' : 'Solo el crédito total'}</button>`).join('')}</div>
-    ${fld('fNom', 'Nombre', t?.nombre || '', { ph: 'Ej. Oro, Nómina, Auto', max: 40 })}
-    ${fld('fBanco', 'Banco o institución', t?.banco || '', { max: 40 })}
-    ${fld('fUlt', 'Últimos 4 dígitos (opcional)', t?.ult4 || '', { im: 'numeric', max: 4, cls: 'T' })}
-    ${fld('fLim', 'Límite de crédito', t?.limite ?? '', { im: 'decimal', cls: 'T' })}
-    ${fld('fSaldo', tipo === 'tarjeta' ? 'Saldo actual sin compras a meses' : 'Saldo pendiente del crédito', t?.saldo ?? '', { im: 'decimal' })}
+  hoja(t ? 'Editar tarjeta' : 'Nueva tarjeta', `
+    ${fld('fNom', 'Nombre', t?.nombre || '', { ph: 'Ej. Oro, Nómina', max: 40 })}
+    ${fld('fBanco', 'Banco', t?.banco || '', { max: 40 })}
+    ${fld('fUlt', 'Últimos 4 dígitos (opcional)', t?.ult4 || '', { im: 'numeric', max: 4 })}
+    ${fld('fLim', 'Límite de crédito', t?.limite ?? '', { im: 'decimal' })}
+    ${fld('fSaldo', 'Saldo actual sin compras a meses', t?.saldo ?? '', { im: 'decimal' })}
     ${fld('fTasa', 'Tasa de interés anual (%)', t?.tasa ?? '', { im: 'decimal', ph: 'Ej. 45' })}
-    ${fld('fCorte', 'Día de corte', t?.corte ?? '', { im: 'numeric', max: 2, cls: 'T', ph: '1 a 31' })}
-    ${fld('fPago', 'Día límite de pago', t?.pago ?? '', { im: 'numeric', max: 2, cls: 'T', ph: '1 a 31' })}
-    ${fld('fFijo', 'Pago mensual fijo', t?.pagoFijo ?? '', { im: 'decimal', cls: 'C' })}
-    <p class="note">Por seguridad, nunca guardes el número completo, CVV, NIP ni fecha de vencimiento. Los últimos 4 dígitos bastan para identificarla.</p>
+    ${fld('fCorte', 'Día de corte', t?.corte ?? '', { im: 'numeric', max: 2, ph: '1 a 31' })}
+    ${fld('fPago', 'Día límite de pago', t?.pago ?? '', { im: 'numeric', max: 2, ph: '1 a 31' })}
+    <p class="note">Por seguridad, nunca guardes el número completo, CVV, NIP ni fecha de vencimiento. Préstamos y créditos sin tarjeta van en <b>Otros créditos</b>.</p>
     <p class="err" id="fErr"></p>`,
   () => {
-    const tp = val('fTipo'), nombre = val('fNom');
-    if (!nombre) invalido('Ponle un nombre.');
+    const nombre = val('fNom'); if (!nombre) invalido('Ponle un nombre.');
     const ult4 = val('fUlt'); if (ult4 && !/^\d{4}$/.test(ult4)) invalido('Los últimos dígitos deben ser exactamente 4 números.');
     const corte = Math.round(num(val('fCorte'))), pago = Math.round(num(val('fPago')));
-    if (tp === 'tarjeta' && (corte < 1 || corte > 31 || pago < 1 || pago > 31)) invalido('Los días de corte y pago van del 1 al 31.');
+    if (corte < 1 || corte > 31 || pago < 1 || pago > 31) invalido('Los días de corte y pago van del 1 al 31.');
     const tasa = num(val('fTasa')); if (tasa < 0 || tasa > 500) invalido('Revisa la tasa anual.');
-    const datos = { tipo: tp, nombre, banco: val('fBanco'), ult4: tp === 'tarjeta' ? ult4 : '', limite: tp === 'tarjeta' ? r2(num(val('fLim'))) : 0,
-      saldo: r2(Math.max(0, num(val('fSaldo')))), tasa, corte, pago, pagoFijo: tp === 'credito' ? r2(num(val('fFijo'))) : 0 };
-    if (tp === 'credito' && !(datos.pagoFijo > 0)) invalido('Escribe el pago mensual del crédito.');
+    const datos = { tipo: 'tarjeta', nombre, banco: val('fBanco'), ult4, limite: r2(num(val('fLim'))), saldo: r2(Math.max(0, num(val('fSaldo')))), tasa, corte, pago, pagoFijo: 0 };
     if (t) Object.assign(t, datos); else S.tarjetas.push({ id: uid(), compras: [], ...datos });
     cambio();
-  }, { mount() {
-    const aplicar = tp => {
-      $('#fTipo').value = tp;
-      document.querySelectorAll('[data-tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === tp));
-      document.querySelectorAll('#hojaForm [data-c=T]').forEach(e => e.hidden = tp !== 'tarjeta');
-      document.querySelectorAll('#hojaForm [data-c=C]').forEach(e => e.hidden = tp !== 'credito');
-      $('#fSaldo').closest('label').querySelector('span').textContent = tp === 'tarjeta' ? 'Saldo actual sin compras a meses' : 'Saldo pendiente del crédito';
-    };
-    document.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => aplicar(b.dataset.tipo));
-    $('#fUlt').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); };
-    aplicar(tipo);
-  } });
+  }, { mount() { $('#fUlt').oninput = e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); }; } });
 }
 
-function editorCompra(tid, cid) {
+// ---------- Compra a meses ----------
+function editorCompra(tid, cid, preset = {}) {
   const t = S.tarjetas.find(x => x.id === tid); if (!t) return;
   const c = t.compras.find(x => x.id === cid);
-  const primeraDef = c ? c.primera : Engine.fmtD(Engine.proximaFecha(t.pago || new Date().getDate()));
-  hoja(c ? 'Editar compra a meses' : 'Compra a meses', `
-    ${fld('cDesc', 'Descripción', c?.desc || '', { ph: 'Ej. Laptop', max: 60 })}
-    ${fld('cMonto', 'Monto total de la compra', c?.monto ?? '', { im: 'decimal', big: true, ph: '0.00' })}
+  const items = (c?.items || []).map(i => ({ ...i }));
+  const msi = c ? !(c.tasa > 0) : preset.msi !== false;
+  // La tasa viene de la tarjeta; solo se captura aparte si esta compra tiene una distinta
+  const otraTasa = !!c && c.tasa > 0 && c.tasa !== t.tasa;
+  const tasaCompra = () => $('#cOtra').checked ? num(val('cTasa')) : (t.tasa || 0);
+  hoja(c ? 'Editar compra a meses' : msi ? 'Compra a meses sin intereses' : 'Compra a meses con intereses', `
+    ${fld('cDesc', 'Descripción', c?.desc || '', { ph: 'Ej. Compra en tienda departamental', max: 60 })}
+    ${fld('cFecha', 'Fecha de la compra', c?.fechaCompra || Engine.hoyStr(), { type: 'date' })}
+    <div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Desglose (opcional)</h2><button type="button" class="chip" id="cAdd">+ Artículo</button></div>
+      <p class="note" style="margin:4px 0 8px">Si la compra incluye varios artículos, agrégalos: el total se calcula solo.</p><div id="cItems"></div></div>
+    ${fld('cMonto', 'Monto total de la compra', c ? Engine.totalCompra(c) : '', { im: 'decimal', big: true, ph: '0.00' })}
     ${fld('cMeses', 'Número de meses', c?.meses ?? 12, { im: 'numeric', list: 'lMeses', max: 3 })}
     <datalist id="lMeses">${[3, 6, 9, 10, 12, 13, 15, 18, 24, 36, 48].map(m => `<option value="${m}">`).join('')}</datalist>
-    <label class="chk"><input type="checkbox" id="cMsi" ${!c || !c.tasa ? 'checked' : ''}> Meses sin intereses</label>
-    <div id="wTasa" ${!c || !c.tasa ? 'hidden' : ''}>${fld('cTasa', 'Tasa anual del plan (%)', c?.tasa || '', { im: 'decimal' })}</div>
-    ${fld('cPrim', 'Fecha de la primera mensualidad', primeraDef, { type: 'date' })}
+    <label class="chk"><input type="checkbox" id="cMsi" ${msi ? 'checked' : ''}> Meses sin intereses</label>
+    <div id="wMsi" ${msi ? '' : 'hidden'}>
+      ${fld('cPrim', 'Primera mensualidad', c?.primera || '', { type: 'date' })}
+      <label class="chk"><input type="checkbox" id="cManual" ${!c || c.manual ? 'checked' : ''}> Registrar mis pagos a mano (puedo pagar de más o liquidar antes)</label>
+    </div>
+    <div id="wTasa" ${msi ? 'hidden' : ''}>
+      <div class="preview">${t.tasa > 0 ? `Tasa de la tarjeta: <b>${pct(t.tasa, 2)} anual</b>.` : '<b class="bad">Tu tarjeta no tiene tasa configurada.</b> Agrégala en Editar tarjeta o escribe la de esta compra.'}<br><span class="sub">La primera mensualidad se calcula sola con la fecha de compra y el corte.</span></div>
+      <label class="chk"><input type="checkbox" id="cOtra" ${otraTasa || !(t.tasa > 0) ? 'checked' : ''}> Esta compra tiene otra tasa (promoción o plan especial)</label>
+      <div id="wOtra" ${otraTasa || !(t.tasa > 0) ? '' : 'hidden'}>${fld('cTasa', 'Tasa anual de esta compra (%)', otraTasa ? c.tasa : '', { im: 'decimal' })}</div></div>
+    ${area('cCom', 'Comentario (opcional)', c?.comentario || '', { ph: 'Para qué fue, promoción, folio…' })}
     <div class="preview" id="cPrev"></div>
-    <p class="note">Si ya llevas mensualidades pagadas, pon la fecha real de la primera: la app calcula cuántas van.</p>
     <p class="err" id="fErr"></p>
     ${c ? `<button class="btn danger" type="button" data-act="delCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}">Eliminar compra</button>` : ''}`,
   () => {
-    const desc = val('cDesc'), monto = r2(num(val('cMonto'))), meses = Math.round(num(val('cMeses')));
-    if (!desc) invalido('Agrega una descripción.');
-    if (!(monto > 0)) invalido('Escribe el monto.');
-    if (meses < 1 || meses > 120) invalido('Los meses van de 1 a 120.');
-    const tasa = $('#cMsi').checked ? 0 : num(val('cTasa'));
-    const primera = val('cPrim'); if (!/^\d{4}-\d{2}-\d{2}$/.test(primera)) invalido('Elige la fecha de la primera mensualidad.');
-    const datos = { desc, monto, meses, tasa, primera };
-    if (c) Object.assign(c, datos); else t.compras.push({ id: uid(), ...datos });
+    leerItems();
+    const desc = val('cDesc'); if (!desc) invalido('Agrega una descripción.');
+    const its = items.filter(i => i.desc || i.monto > 0);
+    if (its.some(i => !(i.monto > 0))) invalido('Cada artículo del desglose necesita un monto.');
+    const monto = its.length ? r2(sum(its, i => i.monto)) : r2(num(val('cMonto')));
+    if (!(monto > 0)) invalido('Escribe el monto o agrega artículos.');
+    const meses = Math.round(num(val('cMeses'))); if (meses < 1 || meses > 120) invalido('Los meses van de 1 a 120.');
+    const fechaCompra = val('cFecha'); if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaCompra)) invalido('Elige la fecha de la compra.');
+    const esMsi = $('#cMsi').checked, tasa = esMsi ? 0 : tasaCompra();
+    if (!esMsi && !(tasa > 0)) invalido('No hay tasa: configúrala en la tarjeta o escribe la de esta compra.');
+    const auto = Engine.fmtD(Engine.primerPagoDesdeCompra(fechaCompra, t.corte, t.pago));
+    const primera = esMsi && /^\d{4}-\d{2}-\d{2}$/.test(val('cPrim')) ? val('cPrim') : auto;
+    const datos = { desc, fechaCompra, items: its.map(i => ({ id: i.id || uid(), desc: i.desc, monto: r2(i.monto), comentario: i.comentario || '' })),
+      monto, meses, tasa, primera, manual: esMsi && $('#cManual').checked, comentario: val('cCom') };
+    if (c) Object.assign(c, datos); else t.compras.push({ id: uid(), pagos: [], ...datos });
     cambio();
   }, { mount() {
-    const prev = () => {
-      const m = num(val('cMonto')), n = Math.round(num(val('cMeses'))), ts = $('#cMsi').checked ? 0 : num(val('cTasa'));
-      const p = Engine.mensualidad(m, ts, n);
-      $('#cPrev').innerHTML = p > 0 ? `Mensualidad <b class="num">${mxn(p)}</b><br>Total a pagar ${mxn(p * n)}${ts ? ` · intereses ${mxn(p * n - m)}` : ''}<br>Última mensualidad: ${val('cPrim') ? esc(fMesA.format(Engine.addMeses(Engine.parseD(val('cPrim')), n - 1))) : '—'}` : 'Escribe monto y meses para ver la mensualidad.';
-    };
-    $('#cMsi').onchange = () => { $('#wTasa').hidden = $('#cMsi').checked; prev(); };
+    const box = $('#cItems');
+    function pintarItems() {
+      box.innerHTML = items.map((it, i) => `<div class="item"><div class="ln"><input data-i="${i}" data-f="desc" placeholder="Artículo" value="${esc(it.desc || '')}" maxlength="60"><input data-i="${i}" data-f="monto" inputmode="decimal" placeholder="$0.00" value="${it.monto || ''}" style="max-width:110px;text-align:right"><button type="button" class="x" data-del="${i}" aria-label="Quitar artículo">×</button></div>
+        <input data-i="${i}" data-f="comentario" placeholder="Comentario del artículo (opcional)" value="${esc(it.comentario || '')}" maxlength="200" style="font-size:14px;min-height:30px;color:var(--mute)"></div>`).join('');
+      $('#cMonto').readOnly = items.length > 0;
+      $('#cMonto').closest('label').style.opacity = items.length ? .65 : 1;
+      prev();
+    }
+    window.leerItems = function () { box.querySelectorAll('[data-i]').forEach(e => { const it = items[+e.dataset.i]; if (it) it[e.dataset.f] = e.dataset.f === 'monto' ? num(e.value) : e.value.trim(); }); };
+    $('#cAdd').onclick = () => { leerItems(); items.push({ desc: '', monto: 0, comentario: '' }); pintarItems(); box.querySelector(`[data-i="${items.length - 1}"]`)?.focus(); };
+    box.addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { leerItems(); items.splice(+d, 1); pintarItems(); } });
+    box.addEventListener('input', () => { leerItems(); if (items.length) $('#cMonto').value = r2(sum(items, i => i.monto || 0)); prev(); });
+    const autoPrim = () => { const f = val('cFecha'); return /^\d{4}-\d{2}-\d{2}$/.test(f) ? Engine.fmtD(Engine.primerPagoDesdeCompra(f, t.corte, t.pago)) : ''; };
+    if (!val('cPrim')) $('#cPrim').value = autoPrim();
+    let primTocada = !!c;
+    $('#cPrim').addEventListener('input', () => { primTocada = true; });
+    $('#cFecha').addEventListener('input', () => { if (!primTocada) $('#cPrim').value = autoPrim(); prev(); });
+    function prev() {
+      const m = num(val('cMonto')), n = Math.round(num(val('cMeses'))), esMsi = $('#cMsi').checked, ts = esMsi ? 0 : tasaCompra();
+      const p = Engine.mensualidad(m, ts, n), prim = esMsi ? val('cPrim') : autoPrim();
+      $('#cPrev').innerHTML = p > 0 ? `Mensualidad <b class="num">${mxn(p)}</b> · total ${mxn(p * n)}${ts ? ` · intereses ${mxn(p * n - m)}` : ''}<br>Primera: ${prim ? esc(fDia.format(Engine.parseD(prim))) : '—'} · última: ${prim ? esc(fMesA.format(Engine.addMeses(Engine.parseD(prim), n - 1))) : '—'}` : 'Escribe monto y meses para ver la mensualidad.';
+    }
+    $('#cMsi').onchange = () => { $('#wTasa').hidden = $('#cMsi').checked; $('#wMsi').hidden = !$('#cMsi').checked; prev(); };
+    $('#cOtra').onchange = () => { $('#wOtra').hidden = !$('#cOtra').checked; prev(); };
     ['cMonto', 'cMeses', 'cTasa', 'cPrim'].forEach(i => $('#' + i).addEventListener('input', prev));
-    prev();
+    pintarItems();
   } });
+}
+
+/** Detalle de una compra a meses: desglose, pagos y acciones. */
+function detalleCompra(tid, cid) {
+  const t = S.tarjetas.find(x => x.id === tid), c = t?.compras.find(x => x.id === cid); if (!c) return;
+  const d = Engine.compra(c);
+  const fila = (l, v, cl = '') => `<div class="row"><span class="grow">${esc(l)}</span><b class="num ${cl}">${esc(v)}</b></div>`;
+  const vencidasSinPago = d.manual ? Engine.vencidas(c.primera, c.meses, new Date()) - d.pagadas : 0;
+  hoja(c.desc, `
+    <div class="preview"><b class="num" style="font-size:22px">${mxn(d.saldo)}</b> por pagar ${d.manual ? tagEstado(d.estado) : ''}<br><span class="sub">${c.tasa ? pct(c.tasa) + ' anual' : 'Meses sin intereses'} · ${mxn(d.pago)}/mes · ${d.pagadas}/${c.meses} mensualidades</span>
+      <div style="margin-top:8px">${barra(d.pagado, d.total + (d.intereses || 0), 'var(--ok)')}</div></div>
+    ${fila('Fecha de compra', c.fechaCompra ? fDiaL.format(Engine.parseD(c.fechaCompra)) : '—')}
+    ${fila('Monto de la compra', mxn(d.total))}
+    ${fila('Primera mensualidad', fDia.format(Engine.parseD(c.primera)))}
+    ${d.activa ? fila('Termina', fMesA.format(d.ultima)) : ''}
+    ${fila('Pagado', mxn(d.pagado), 'ok')}
+    ${d.activa ? fila('A pagar este mes', mxn(d.exigibleMes), d.exigibleMes > d.pago + 0.01 ? 'bad' : '') : ''}
+    ${d.atraso > 0 ? fila('Atraso', mxn(d.atraso), 'bad') : ''}
+    ${c.comentario ? `<div class="coment" style="margin:8px 0">${esc(c.comentario)}</div>` : ''}
+    ${(c.items || []).length ? `<div class="card" style="padding:12px 14px;margin-top:10px"><h2>Desglose (${c.items.length})</h2>${c.items.map(i => `<div class="row"><div class="grow"><b>${esc(i.desc || 'Artículo')}</b>${i.comentario ? `<div class="coment">${esc(i.comentario)}</div>` : ''}</div><span class="num">${mxn(i.monto)}</span></div>`).join('')}</div>` : ''}
+    ${d.manual ? `<div class="card" style="padding:12px 14px"><h2>Pagos registrados (${d.pagos.length})</h2>
+      ${d.pagos.length ? [...d.pagos].reverse().map(p => `<div class="row"><div class="grow"><b class="num">${mxn(p.monto)}</b><div class="sub">${esc(fDiaL.format(p.d))}</div>${p.comentario ? `<div class="coment">${esc(p.comentario)}</div>` : ''}</div><button type="button" class="ib" style="width:36px;height:36px;color:var(--bad)" data-act="delPagoCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}" data-p="${esc(p.id)}" aria-label="Eliminar pago">×</button></div>`).join('') : '<div class="sub">Aún no registras pagos.</div>'}
+      ${vencidasSinPago > 0 && !d.pagos.length ? `<button type="button" class="btn alt" data-act="vencidasPagadas" data-id="${esc(t.id)}" data-c="${esc(c.id)}">Marcar ${vencidasSinPago} mensualidad${vencidasSinPago > 1 ? 'es' : ''} vencida${vencidasSinPago > 1 ? 's' : ''} como pagada${vencidasSinPago > 1 ? 's' : ''}</button>` : ''}</div>
+      ${d.activa ? `<button type="button" class="btn" data-act="pagoCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}">Registrar pago</button>` : ''}`
+    : '<p class="note">Las mensualidades avanzan solas con el calendario. Para registrar pagos a tu manera, edita la compra y activa "Registrar mis pagos a mano" (solo MSI).</p>'}
+    <button type="button" class="btn alt" data-act="editCompra" data-id="${esc(t.id)}" data-c="${esc(c.id)}">Editar compra</button>`, null);
+}
+
+function editorPagoCompra(tid, cid) {
+  const t = S.tarjetas.find(x => x.id === tid), c = t?.compras.find(x => x.id === cid); if (!c) return;
+  const d = Engine.compra(c);
+  const sugerido = r2(Math.min(d.saldo, d.exigibleMes > 0 ? d.exigibleMes : d.pago));
+  hoja('Pago a ' + c.desc, `
+    <div class="preview">Por pagar: <b class="num">${mxn(d.saldo)}</b> · este mes: <b class="num">${mxn(d.exigibleMes)}</b></div>
+    ${fld('pcMonto', 'Monto pagado', sugerido || '', { im: 'decimal', big: true })}
+    <div class="chips"><button type="button" class="chip" data-q="${r2(d.pago)}">Mensualidad</button>${d.exigibleMes > 0 ? `<button type="button" class="chip" data-q="${r2(d.exigibleMes)}">Lo del mes</button>` : ''}<button type="button" class="chip" data-q="${r2(d.saldo)}">Liquidar todo</button></div>
+    ${fld('pcFecha', 'Fecha del pago', Engine.hoyStr(), { type: 'date' })}
+    ${area('pcCom', 'Comentario (opcional)', '', { ph: 'Ej. abono extra con aguinaldo' })}
+    <p class="note">Si pagas de más, las siguientes mensualidades se cubren con ese excedente y la compra termina antes.</p>
+    <p class="err" id="fErr"></p>`,
+  () => {
+    const m = r2(num(val('pcMonto'))); if (!(m > 0)) invalido('Escribe el monto.');
+    if (m > d.saldo + 0.01) invalido(`El pago supera lo que falta (${mxn(d.saldo)}).`);
+    const fecha = val('pcFecha'); if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) invalido('Elige la fecha.');
+    c.pagos = c.pagos || []; c.pagos.push({ id: uid(), fecha, monto: m, comentario: val('pcCom') });
+    cambio(); toast(m >= d.saldo - 0.01 ? 'Compra liquidada' : 'Pago registrado');
+    setTimeout(() => detalleCompra(tid, cid), 50);
+  }, { mount() { document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#pcMonto').value = b.dataset.q; }); } });
 }
 
 function editorPago(tid) {
   const t = S.tarjetas.find(x => x.id === tid); if (!t) return;
   const d = Engine.tarjeta(t);
-  hoja('Registrar pago', `
-    <div class="preview">Saldo actual: <b class="num">${mxn(t.saldo)}</b>${t.tipo === 'tarjeta' ? `<br>Pago para no generar intereses: <b class="num">${mxn(d.pagoNoIntereses)}</b>` : ''}</div>
-    ${fld('pMonto', t.tipo === 'tarjeta' ? 'Monto que pagaste al saldo del periodo' : 'Monto que pagaste', t.tipo === 'tarjeta' ? (t.saldo || '') : (t.pagoFijo || ''), { im: 'decimal', big: true })}
-    <p class="note">El pago reduce el saldo; no cuenta como gasto porque el gasto ya se registró al comprar. Las mensualidades de compras a meses avanzan solas con el calendario.</p>
+  hoja('Pago al saldo', `
+    <div class="preview">Saldo del periodo: <b class="num">${mxn(t.saldo)}</b><br>Pago para no generar intereses: <b class="num">${mxn(d.pagoNoIntereses)}</b></div>
+    ${fld('pMonto', 'Monto que pagaste al saldo del periodo', t.saldo || '', { im: 'decimal', big: true })}
+    <p class="note">Reduce el saldo sin meses; no cuenta como gasto porque el gasto ya se registró al comprar. Los pagos a compras a meses se registran dentro de cada compra.</p>
     <p class="err" id="fErr"></p>`,
   () => {
     const m = r2(num(val('pMonto'))); if (!(m > 0)) invalido('Escribe el monto pagado.');
     ajustarSaldo(t.id, -m); cambio(); toast('Pago registrado');
   });
+}
+
+// ---------- Otros créditos ----------
+const TIPOS_CRED = ['Préstamo personal', 'Crédito de nómina', 'Automotriz', 'Hipotecario', 'Infonavit / Fovissste', 'Tienda departamental', 'Préstamo familiar o de amigos', 'Otro'];
+const COLORES = ['#5e5ce6', '#2f6bff', '#00c7b7', '#30d158', '#ff9f0a', '#ff375f', '#bf5af2', '#98a2b3'];
+function editorCredito(id) {
+  const c = S.creditos.find(x => x.id === id);
+  const campos = (c?.campos || []).map(f => ({ ...f }));
+  const tipo = c?.tipo || TIPOS_CRED[0], tipoOtro = !TIPOS_CRED.includes(tipo);
+  let color = c?.color || COLORES[S.creditos.length % COLORES.length];
+  hoja(c ? 'Editar crédito' : 'Nuevo crédito', `
+    ${fld('kNom', 'Nombre', c?.nombre || '', { max: 50, ph: 'Ej. Préstamo de nómina' })}
+    ${sel('kTipo', 'Tipo', [...TIPOS_CRED.map(x => [x, x]), ['__otro', 'Personalizado…']], tipoOtro ? '__otro' : tipo)}
+    <div id="wTipo" ${tipoOtro ? '' : 'hidden'}>${fld('kTipoTxt', 'Nombre del tipo', tipoOtro ? tipo : '', { max: 40 })}</div>
+    ${fld('kInst', 'Institución o persona', c?.institucion || '', { max: 50 })}
+    ${fld('kMonto', 'Monto del crédito', c?.monto ?? '', { im: 'decimal', big: true, ph: '0.00' })}
+    ${fld('kInicio', 'Fecha en que lo recibiste', c?.inicio || Engine.hoyStr(), { type: 'date' })}
+    ${fld('kTasa', 'Tasa de interés anual (%) · 0 si no cobra', c?.tasa ?? '', { im: 'decimal' })}
+    <label class="chk"><input type="checkbox" id="kIva" ${c?.iva ? 'checked' : ''}> Cobra IVA sobre intereses</label>
+    ${sel('kFrec', 'Frecuencia de pago', Object.entries(FREC_CRED), c?.frec || 'mensual')}
+    ${fld('kPlazo', 'Número de pagos (plazo) · opcional', c?.plazo || '', { im: 'numeric', max: 4 })}
+    ${fld('kPago', 'Monto de cada pago · vacío para calcularlo', c?.pago || '', { im: 'decimal' })}
+    ${fld('kPrim', 'Fecha del primer pago', c?.primera || '', { type: 'date' })}
+    <details ${c?.saldoRef > 0 ? 'open' : ''} style="margin:0 0 10px"><summary class="chip" style="display:inline-block">¿Ya llevas pagos? Captura el saldo actual</summary><div style="margin-top:10px">
+      <p class="note" style="margin-top:0">Así no tienes que registrar todo el historial: los cálculos parten de este saldo.</p>
+      ${fld('kSRef', 'Saldo actual', c?.saldoRef || '', { im: 'decimal' })}${fld('kFRef', 'A la fecha', c?.fechaRef || Engine.hoyStr(), { type: 'date' })}</div></details>
+    <div class="card" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Campos personalizados</h2><button type="button" class="chip" id="kAdd">+ Campo</button></div>
+      <p class="note" style="margin:4px 0 8px">Lo que quieras guardar: número de contrato (no NIP ni contraseñas), aval, CAT, seguro, contacto…</p><div id="kCampos"></div></div>
+    <label class="fld"><span>Color</span><div style="display:flex;gap:10px;padding:6px 0" id="kColor">${COLORES.map(x => `<button type="button" data-col="${x}" aria-label="Color ${x}" style="width:32px;height:32px;border-radius:16px;border:3px solid ${x === color ? 'var(--ink)' : 'transparent'};background:${x};cursor:pointer"></button>`).join('')}</div></label>
+    ${area('kCom', 'Comentarios', c?.comentario || '', { rows: 3, max: 1000 })}
+    <div class="preview" id="kPrev"></div>
+    <p class="err" id="fErr"></p>
+    ${c ? `<button class="btn danger" type="button" data-act="delCredito" data-id="${esc(c.id)}">Eliminar crédito</button>` : ''}`,
+  () => {
+    leerCampos();
+    const nombre = val('kNom'); if (!nombre) invalido('Ponle un nombre.');
+    const monto = r2(num(val('kMonto'))); if (!(monto > 0)) invalido('Escribe el monto del crédito.');
+    const tasa = num(val('kTasa')); if (tasa < 0 || tasa > 1000) invalido('Revisa la tasa.');
+    const plazo = Math.round(num(val('kPlazo'))), pago = r2(num(val('kPago')));
+    const primera = val('kPrim');
+    if (!(pago > 0) && !(plazo > 0)) invalido('Escribe el monto de cada pago o el número de pagos para calcularlo.');
+    const tp = val('kTipo') === '__otro' ? (val('kTipoTxt') || 'Otro') : val('kTipo');
+    const saldoRef = r2(num(val('kSRef')));
+    const datos = { nombre, tipo: tp, institucion: val('kInst'), monto, inicio: val('kInicio'), tasa, iva: $('#kIva').checked, frec: val('kFrec'),
+      plazo: plazo > 0 ? plazo : 0, pago: pago > 0 ? pago : 0, primera, saldoRef: saldoRef > 0 ? saldoRef : 0, fechaRef: saldoRef > 0 ? val('kFRef') : '',
+      color, comentario: val('kCom'), campos: campos.filter(f => f.k || f.v) };
+    if (c) Object.assign(c, datos); else S.creditos.push({ id: uid(), pagos: [], ...datos });
+    cambio();
+  }, { mount() {
+    const box = $('#kCampos');
+    window.leerCampos = () => box.querySelectorAll('[data-i]').forEach(e => { const f = campos[+e.dataset.i]; if (f) f[e.dataset.f] = e.value.trim(); });
+    const pintar = () => { box.innerHTML = campos.map((f, i) => `<div class="item"><div class="ln"><input data-i="${i}" data-f="k" placeholder="Campo" value="${esc(f.k || '')}" maxlength="40" style="max-width:40%;font-weight:600"><input data-i="${i}" data-f="v" placeholder="Valor" value="${esc(f.v || '')}" maxlength="200"><button type="button" class="x" data-del="${i}" aria-label="Quitar campo">×</button></div></div>`).join(''); };
+    $('#kAdd').onclick = () => { leerCampos(); campos.push({ k: '', v: '' }); pintar(); box.querySelector(`[data-i="${campos.length - 1}"]`)?.focus(); };
+    box.addEventListener('click', e => { const d = e.target.dataset.del; if (d != null) { leerCampos(); campos.splice(+d, 1); pintar(); } });
+    $('#kTipo').onchange = () => { $('#wTipo').hidden = val('kTipo') !== '__otro'; };
+    $('#kColor').addEventListener('click', e => { const x = e.target.dataset.col; if (!x) return; color = x; $('#kColor').querySelectorAll('button').forEach(b => b.style.borderColor = b.dataset.col === x ? 'var(--ink)' : 'transparent'); });
+    const prev = () => {
+      const tmp = { monto: num(val('kMonto')), tasa: num(val('kTasa')), iva: $('#kIva').checked, frec: val('kFrec'), plazo: Math.round(num(val('kPlazo'))), pago: num(val('kPago')),
+        primera: val('kPrim'), inicio: val('kInicio'), saldoRef: num(val('kSRef')), fechaRef: val('kFRef'), pagos: c?.pagos || [] };
+      const d = Engine.otroCredito(tmp);
+      $('#kPrev').innerHTML = d.pago > 0 ? `Pago ${tmp.pago > 0 ? '' : 'calculado '}<b class="num">${mxn(d.pago)}</b> ${esc(FREC_CRED[tmp.frec].toLowerCase())} · ≈ ${mxn(d.porMes)} al mes${d.restantes != null ? `<br>${d.restantes} pagos restantes${d.fin ? ' · terminas ' + esc(fMesA.format(d.fin)) : ''}` : ''}${d.sinAmortizar ? '<br><b class="bad">Ese pago no cubre los intereses: la deuda no bajaría.</b>' : ''}` : 'Escribe el pago o el plazo para ver el plan.';
+    };
+    ['kMonto', 'kTasa', 'kPlazo', 'kPago', 'kPrim', 'kSRef', 'kFRef'].forEach(i => $('#' + i).addEventListener('input', prev));
+    $('#kFrec').onchange = prev; $('#kIva').onchange = prev;
+    pintar(); prev();
+  } });
+}
+function editorPagoCredito(id) {
+  const c = S.creditos.find(x => x.id === id); if (!c) return;
+  const d = Engine.otroCredito(c);
+  hoja('Pago a ' + c.nombre, `
+    <div class="preview">Saldo a hoy: <b class="num">${mxn(d.saldoHoy)}</b>${d.pago ? ` · pago programado: <b class="num">${mxn(d.pago)}</b>` : ''}</div>
+    ${fld('kpMonto', 'Monto pagado', d.pago ? r2(Math.min(d.pago, d.saldoHoy)) : '', { im: 'decimal', big: true })}
+    <div class="chips">${d.pago ? `<button type="button" class="chip" data-q="${r2(d.pago)}">Pago programado</button>` : ''}<button type="button" class="chip" data-q="${r2(d.saldoHoy)}">Liquidar todo</button></div>
+    ${fld('kpFecha', 'Fecha del pago', Engine.hoyStr(), { type: 'date' })}
+    ${area('kpCom', 'Comentario (opcional)', '', { ph: 'Ej. pago adelantado, abono a capital' })}
+    <p class="err" id="fErr"></p>`,
+  () => {
+    const m = r2(num(val('kpMonto'))); if (!(m > 0)) invalido('Escribe el monto.');
+    const fecha = val('kpFecha'); if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) invalido('Elige la fecha.');
+    c.pagos = c.pagos || []; c.pagos.push({ id: uid(), fecha, monto: m, comentario: val('kpCom') });
+    cambio(); toast('Pago registrado');
+  }, { mount() { document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { $('#kpMonto').value = b.dataset.q; }); } });
 }
 
 // ---------- Ingreso ----------
@@ -1822,12 +2214,20 @@ function datosEjemplo() {
   st.ingresos = [{ id: uid(), nombre: 'Sueldo', monto: 18500, frec: 'quincenal', activo: true }, { id: uid(), nombre: 'Proyectos freelance', monto: 4000, frec: 'mensual', activo: true }];
   st.tarjetas = [
     { id: t1, tipo: 'tarjeta', nombre: 'Tarjeta Oro', banco: 'Banco ejemplo', ult4: '4417', limite: 60000, saldo: 6850, tasa: 58, corte: 8, pago: 28, pagoFijo: 0, compras: [
-      { id: uid(), desc: 'Laptop', monto: 24000, meses: 12, tasa: 0, primera: F(Engine.addMeses(hoy, -4)) },
+      { id: uid(), desc: 'Compra en tienda departamental', fechaCompra: F(Engine.addMeses(hoy, -4)), monto: 24000, meses: 12, tasa: 0, primera: F(Engine.addMeses(hoy, -4)), manual: true, comentario: 'Promoción de fin de año',
+        items: [{ id: uid(), desc: 'Laptop', monto: 17500, comentario: 'Para trabajo' }, { id: uid(), desc: 'Monitor', monto: 4500, comentario: '' }, { id: uid(), desc: 'Teclado y mouse', monto: 2000, comentario: 'Regalo' }],
+        pagos: [0, 1, 2, 3].map(k => ({ id: uid(), fecha: F(Engine.addMeses(hoy, k - 4)), monto: k === 2 ? 4000 : 2000, comentario: k === 2 ? 'Abono extra con aguinaldo' : '' })) },
       { id: uid(), desc: 'Refrigerador', monto: 13500, meses: 18, tasa: 0, primera: F(Engine.addMeses(hoy, -9)) },
       { id: uid(), desc: 'Boletos de avión', monto: 7800, meses: 6, tasa: 0, primera: F(Engine.addMeses(hoy, -1)) }] },
     { id: t2, tipo: 'tarjeta', nombre: 'Tarjeta digital', banco: 'Banco digital', ult4: '0932', limite: 25000, saldo: 3200, tasa: 72, corte: 15, pago: 5, pagoFijo: 0, compras: [
       { id: uid(), desc: 'Celular', monto: 15000, meses: 24, tasa: 32, primera: F(Engine.addMeses(hoy, -6)) }] },
-    { id: uid(), tipo: 'credito', nombre: 'Crédito automotriz', banco: 'Financiera ejemplo', ult4: '', limite: 0, saldo: 142000, tasa: 13.5, corte: 0, pago: 0, pagoFijo: 5900, compras: [] },
+  ];
+  st.creditos = [
+    { id: uid(), nombre: 'Crédito automotriz', tipo: 'Automotriz', institucion: 'Financiera ejemplo', monto: 180000, inicio: F(Engine.addMeses(hoy, -8)), tasa: 13.5, iva: false, frec: 'mensual', plazo: 36, pago: 0,
+      primera: F(Engine.addMeses(hoy, -7)), saldoRef: 0, fechaRef: '', color: '#5e5ce6', comentario: 'Seguro incluido en la mensualidad',
+      campos: [{ k: 'Contrato', v: 'AUTO-000123' }, { k: 'CAT', v: '17.9%' }], pagos: [7, 6, 5, 4, 3, 2, 1].map(k => ({ id: uid(), fecha: F(Engine.addMeses(hoy, -k)), monto: 6110, comentario: '' })) },
+    { id: uid(), nombre: 'Préstamo de mi hermano', tipo: 'Préstamo familiar o de amigos', institucion: 'Luis', monto: 12000, inicio: F(Engine.addMeses(hoy, -3)), tasa: 0, iva: false, frec: 'quincenal', plazo: 12, pago: 0,
+      primera: F(Engine.addMeses(hoy, -2)), saldoRef: 0, fechaRef: '', color: '#ff9f0a', comentario: 'Sin intereses; le pago cuando cobro', campos: [], pagos: [{ id: uid(), fecha: F(Engine.addMeses(hoy, -2)), monto: 1000, comentario: '' }, { id: uid(), fecha: F(Engine.addMeses(hoy, -1)), monto: 3000, comentario: 'Adelanté dos quincenas' }] },
   ];
   st.cuentas = [
     { id: uid(), nombre: 'Cuenta de ahorro digital', inst: 'Banco digital', saldo: 38000, fechaRef: F(Engine.addMeses(hoy, -1)), tasa: 9.5, cap: 'diaria', aport: 2500, ret: 0, venc: '' },
@@ -1856,6 +2256,8 @@ const ACT = {
   mes: d => { ui.mes = Engine.addMeses(ui.mes, +d.d); render(); },
   filtro: d => { ui.filtro = d.c || null; render(); },
   nuevoGasto: () => editorGasto(), editGasto: d => editorGasto(d.id),
+  compraContado: d => editorGasto(null, { tarjeta: d.id }),
+  nuevaCompraMsi: d => editorCompra(d.id, null, { msi: true }), nuevaCompraInt: d => editorCompra(d.id, null, { msi: false }),
   delGasto: async d => {
     if (!(await confirmar('¿Eliminar este gasto?'))) return;
     const g = S.gastos.find(x => x.id === d.id); if (g?.sumado && g.tarjeta) ajustarSaldo(g.tarjeta, -g.monto);
@@ -1868,7 +2270,24 @@ const ACT = {
     S.tarjetas = S.tarjetas.filter(x => x.id !== d.id); S.gastos.forEach(g => { if (g.tarjeta === d.id) { g.tarjeta = null; g.sumado = false; } });
     ui.det = null; cambio();
   },
-  nuevaCompra: d => editorCompra(d.id), editCompra: d => editorCompra(d.id, d.c),
+  nuevaCompra: d => editorCompra(d.id), editCompra: d => editorCompra(d.id, d.c), verCompra: d => detalleCompra(d.id, d.c),
+  pagoCompra: d => editorPagoCompra(d.id, d.c),
+  delPagoCompra: async d => {
+    if (!(await confirmar('¿Eliminar este pago?'))) return;
+    const c = S.tarjetas.find(x => x.id === d.id)?.compras.find(x => x.id === d.c); if (!c) return;
+    c.pagos = (c.pagos || []).filter(p => p.id !== d.p); cambio(); detalleCompra(d.id, d.c);
+  },
+  vencidasPagadas: d => {
+    const c = S.tarjetas.find(x => x.id === d.id)?.compras.find(x => x.id === d.c); if (!c) return;
+    const dd = Engine.compra(c), n = Engine.vencidas(c.primera, c.meses, new Date());
+    c.pagos = (c.pagos || []).concat([...Array(n)].map((_, k) => ({ id: uid(), fecha: Engine.fmtD(Engine.addMeses(Engine.parseD(c.primera), k)), monto: r2(dd.pago), comentario: 'Registrado automáticamente' })));
+    cambio(); detalleCompra(d.id, d.c); toast(`${n} mensualidades marcadas como pagadas`);
+  },
+  nuevoCredito: () => editorCredito(), editCredito: d => editorCredito(d.id),
+  verCredito: d => { ui.det = { tipo: 'credito', id: d.id }; render(); scrollTo(0, 0); },
+  pagoCredito: d => editorPagoCredito(d.id),
+  delPagoCredito: async d => { if (!(await confirmar('¿Eliminar este pago?'))) return; const c = S.creditos.find(x => x.id === d.id); if (c) c.pagos = c.pagos.filter(p => p.id !== d.p); cambio(); },
+  delCredito: async d => { if (!(await confirmar('Se eliminará el crédito con todos sus pagos.'))) return; S.creditos = S.creditos.filter(x => x.id !== d.id); ui.det = null; cerrarHoja(); cambio(); },
   delCompra: async d => {
     if (!(await confirmar('¿Eliminar esta compra a meses?'))) return;
     const t = S.tarjetas.find(x => x.id === d.id); if (t) t.compras = t.compras.filter(x => x.id !== d.c);
